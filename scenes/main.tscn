@@ -1,0 +1,48 @@
+[gd_scene load_steps=4 format=3 uid="uid://cs8ygsswjtgev"]
+
+[ext_resource type="PackedScene" uid="uid://7gy2hxehtaak" path="res://scenes/player.tscn" id="1_o5qli"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_o5qli"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o5qli"]
+size = Vector2(44, 146)
+
+[node name="Main" type="Node2D"]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(556, 358)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("WorldBoundaryShape2D_o5qli")
+
+[node name="Player" parent="." instance=ExtResource("1_o5qli")]
+position = Vector2(554, 293)
+
+[node name="Wall" type="StaticBody2D" parent="."]
+position = Vector2(681, 194)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall"]
+position = Vector2(12, 2)
+shape = SubResource("RectangleShape2D_o5qli")
+
+[node name="ColorRect" type="ColorRect" parent="Wall"]
+offset_left = -10.0
+offset_top = -71.0
+offset_right = 34.0
+offset_bottom = 74.0
+
+[node name="Wall2" type="StaticBody2D" parent="."]
+position = Vector2(477, 197)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall2"]
+position = Vector2(12, 2)
+shape = SubResource("RectangleShape2D_o5qli")
+
+[node name="ColorRect" type="ColorRect" parent="Wall2"]
+offset_left = -10.0
+offset_top = -71.0
+offset_right = 34.0
+offset_bottom = 74.0
